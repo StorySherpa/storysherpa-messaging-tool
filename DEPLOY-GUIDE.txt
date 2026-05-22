@@ -1,0 +1,101 @@
+# StorySherpa Messaging Tool — Deploy Guide
+
+Two things to deploy:
+1. The Netlify proxy (holds your API key securely)
+2. The updated Weebly embed (calls the proxy instead of Claude directly)
+
+---
+
+## PART 1 — Deploy the Proxy to Netlify
+
+### Step 1: Create a free Netlify account
+Go to netlify.com and sign up. Free tier is all you need.
+
+### Step 2: Create a new site
+- From your Netlify dashboard, click "Add new site" → "Deploy manually"
+- Drag and drop the entire `storysherpa-proxy` folder onto the upload area
+- Netlify will give your site a generated URL like: `https://jolly-sherpa-abc123.netlify.app`
+- You can rename it to something cleaner under Site Settings → General → Site name
+  (e.g. `storysherpa-proxy.netlify.app`)
+
+### Step 3: Add your API key as an environment variable
+- In your Netlify site dashboard, go to: Site Settings → Environment Variables
+- Click "Add a variable"
+- Key:   ANTHROPIC_API_KEY
+- Value: your API key (starts with sk-ant-...)
+- Click Save
+- Then go to Deploys → Trigger deploy → Deploy site
+  (The function needs to redeploy to pick up the new environment variable)
+
+### Step 4: Test your proxy is live
+In your browser, visit:
+  https://YOUR-NETLIFY-SITE.netlify.app/.netlify/functions/claude-proxy
+
+You should see a 405 Method Not Allowed response — that's correct.
+It means the function is live and only accepts POST requests.
+
+---
+
+## PART 2 — Update and Install the Weebly Embed
+
+### Step 5: Update the proxy URL in messaging-tool.html
+Open messaging-tool.html in any text editor.
+Find this line near the bottom of the file:
+
+  const PROXY_URL = 'https://YOUR-NETLIFY-SITE.netlify.app/.netlify/functions/claude-proxy';
+
+Replace YOUR-NETLIFY-SITE with your actual Netlify site name. Example:
+
+  const PROXY_URL = 'https://storysherpa-proxy.netlify.app/.netlify/functions/claude-proxy';
+
+Save the file.
+
+### Step 6: Install on Weebly
+- Open your Weebly editor
+- Go to the page where you want the tool
+- Drag an Embed Code block onto the page
+- Click "Edit Custom HTML"
+- Open messaging-tool.html in a text editor, select all, copy, paste into Weebly
+- Click outside to preview, then Publish
+
+---
+
+## PART 3 — Optional: Lock Down to Your Domain Only
+
+Right now the proxy accepts requests from any website (*).
+Once live, you can lock it to your Weebly domain only.
+
+In claude-proxy.js, find this line:
+  'Access-Control-Allow-Origin': '*',
+
+Replace * with your actual Weebly domain:
+  'Access-Control-Allow-Origin': 'https://www.yourdomain.com',
+
+Then redeploy the proxy folder to Netlify (drag and drop again).
+
+---
+
+## QUICK REFERENCE
+
+| What               | Where it lives                          |
+|--------------------|-----------------------------------------|
+| API key            | Netlify → Environment Variables         |
+| Proxy function     | netlify/functions/claude-proxy.js       |
+| Weebly embed       | messaging-tool.html → Weebly Embed block|
+| Proxy live URL     | https://YOUR-SITE.netlify.app/.netlify/functions/claude-proxy |
+
+---
+
+## IF SOMETHING GOES WRONG
+
+Tool shows an error message:
+→ Open browser developer tools (F12) → Console tab
+→ Look for the error message and share it for troubleshooting
+
+Proxy returns 500:
+→ Check that ANTHROPIC_API_KEY is set in Netlify environment variables
+→ Trigger a fresh deploy after adding the variable
+
+Tool works locally but not on Weebly:
+→ Check the PROXY_URL in messaging-tool.html matches your Netlify URL exactly
+→ Check the Access-Control-Allow-Origin header if you've locked it to a domain

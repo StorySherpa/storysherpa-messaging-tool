@@ -1,0 +1,535 @@
+<style>
+  .scop-tool * { box-sizing: border-box !important; }
+
+  .scop-tool {
+    padding: 48px 24px !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    font-family: 'Avenir Next', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+  }
+
+  /* --- INTRO SECTION --- */
+  .scop-intro {
+    background-color: #1A2E2A !important;
+    padding: 40px 40px 36px !important;
+    margin-bottom: 32px !important;
+  }
+
+  /* --- FORM CARD --- */
+  .scop-form-card {
+    border: 1px solid #C2D9C6 !important;
+    background-color: #FFFFFF !important;
+    padding: 36px 40px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .scop-field-group {
+    margin-bottom: 24px !important;
+  }
+
+  .scop-field-group:last-of-type {
+    margin-bottom: 32px !important;
+  }
+
+  .scop-label {
+    display: block !important;
+    margin-bottom: 6px !important;
+  }
+
+  .scop-hint {
+    display: block !important;
+    margin-bottom: 8px !important;
+  }
+
+  .scop-input, .scop-textarea {
+    width: 100% !important;
+    border: 1px solid #C2D9C6 !important;
+    border-radius: 0 !important;
+    padding: 12px 14px !important;
+    font-family: 'Avenir Next', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+    font-size: 15px !important;
+    color: #1C2B1E !important;
+    background-color: #FFFFFF !important;
+    outline: none !important;
+    transition: border-color 0.15s !important;
+    -webkit-appearance: none !important;
+  }
+
+  .scop-input:focus, .scop-textarea:focus {
+    border-color: #00A693 !important;
+  }
+
+  .scop-textarea {
+    min-height: 90px !important;
+    resize: vertical !important;
+    line-height: 1.5 !important;
+  }
+
+  /* --- BUTTON --- */
+  .scop-btn {
+    background-color: #00A693 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 16px 36px !important;
+    font-family: 'Avenir Next', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    text-transform: none !important;
+    transition: background-color 0.2s !important;
+    display: block !important;
+  }
+
+  .scop-btn:hover {
+    background-color: #008f7d !important;
+  }
+
+  .scop-btn:disabled {
+    background-color: #4A5E4D !important;
+    cursor: not-allowed !important;
+  }
+
+  /* --- LOADING STATE --- */
+  .scop-loading {
+    display: none !important;
+    text-align: center !important;
+    padding: 48px 24px !important;
+    border: 1px solid #C2D9C6 !important;
+    margin-top: 32px !important;
+  }
+
+  .scop-spinner {
+    width: 40px !important;
+    height: 40px !important;
+    border: 3px solid #EBF3EC !important;
+    border-top-color: #00A693 !important;
+    border-radius: 50% !important;
+    animation: scop-spin 0.8s linear infinite !important;
+    margin: 0 auto 16px !important;
+  }
+
+  @keyframes scop-spin {
+    to { transform: rotate(360deg) !important; }
+  }
+
+  /* --- RESULTS --- */
+  .scop-results {
+    display: none !important;
+    margin-top: 32px !important;
+  }
+
+  .scop-results-header {
+    background-color: #1A2E2A !important;
+    padding: 28px 40px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .scop-section-block {
+    border: 1px solid #C2D9C6 !important;
+    border-top: none !important;
+    background-color: #FFFFFF !important;
+    padding: 32px 40px !important;
+  }
+
+  .scop-section-block + .scop-section-block {
+    border-top: none !important;
+  }
+
+  .scop-section-label {
+    display: block !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid #EBF3EC !important;
+  }
+
+  .scop-item {
+    background-color: #F7FAF7 !important;
+    border-left: 4px solid #00A693 !important;
+    padding: 18px 20px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .scop-item:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .scop-item-why {
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #C2D9C6 !important;
+  }
+
+  .scop-story-block {
+    background-color: #1A2E2A !important;
+    padding: 24px 28px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .scop-tip-box {
+    background-color: #EBF3EC !important;
+    border-left: 4px solid #355E3B !important;
+    padding: 14px 18px !important;
+    margin-top: 16px !important;
+  }
+
+  .scop-note-box {
+    background-color: #F7FAF7 !important;
+    border: 1px solid #C2D9C6 !important;
+    padding: 24px 28px !important;
+  }
+
+  .scop-note-list {
+    list-style: none !important;
+    margin: 12px 0 0 0 !important;
+    padding: 0 !important;
+  }
+
+  .scop-note-list li {
+    padding: 8px 0 8px 20px !important;
+    border-bottom: 1px solid #C2D9C6 !important;
+    position: relative !important;
+  }
+
+  .scop-note-list li:last-child {
+    border-bottom: none !important;
+  }
+
+  .scop-note-list li::before {
+    content: "→" !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #00A693 !important;
+    font-weight: 700 !important;
+    font-family: 'Avenir Next', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+  }
+
+  /* --- ERROR --- */
+  .scop-error {
+    display: none !important;
+    background-color: #fff3f3 !important;
+    border-left: 4px solid #c0392b !important;
+    padding: 16px 20px !important;
+    margin-top: 20px !important;
+  }
+
+  /* --- RESET BUTTON --- */
+  .scop-reset-btn {
+    background-color: transparent !important;
+    color: #00A693 !important;
+    border: 2px solid #00A693 !important;
+    padding: 12px 28px !important;
+    font-family: 'Avenir Next', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    margin-top: 24px !important;
+    display: inline-block !important;
+  }
+
+  .scop-reset-btn:hover {
+    background-color: #EBF3EC !important;
+  }
+
+  /* --- MOBILE --- */
+  @media (max-width: 640px) {
+    .scop-tool { padding: 24px 16px !important; }
+    .scop-intro { padding: 28px 24px !important; }
+    .scop-form-card { padding: 24px 20px !important; }
+    .scop-results-header { padding: 24px 20px !important; }
+    .scop-section-block { padding: 24px 20px !important; }
+    .scop-story-block { padding: 18px 16px !important; }
+  }
+</style>
+
+<div class="scop-tool">
+
+  <!-- INTRO -->
+  <div class="scop-intro">
+    <span style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:rgba(255,255,255,0.55) !important;display:block !important;margin:0 0 10px 0 !important;padding:0 !important;">StorySherpa.ai</span>
+    <h2 style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:26px !important;font-weight:700 !important;color:#FFFFFF !important;line-height:1.25 !important;margin:0 0 12px 0 !important;padding:0 !important;background:none !important;border:none !important;text-transform:none !important;letter-spacing:normal !important;">Build Your Brand Messaging in Minutes</h2>
+    <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:16px !important;color:rgba(255,255,255,0.8) !important;line-height:1.6 !important;margin:0 !important;padding:0 !important;font-weight:400 !important;">Answer four questions. Get taglines, one-liners, and brand stories built around your customer's real problem — not your features or credentials.</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="scop-form-card" id="scop-form-card">
+    <div class="scop-field-group">
+      <label class="scop-label" for="scop-q1" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;font-weight:700 !important;color:#1A2E2A !important;">1. What is your business name?</label>
+      <input class="scop-input" id="scop-q1" type="text" placeholder="e.g. Groundwork Lawn Services" />
+    </div>
+
+    <div class="scop-field-group">
+      <label class="scop-label" for="scop-q2" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;font-weight:700 !important;color:#1A2E2A !important;">2. Describe your business in 3 sentences or less.</label>
+      <span class="scop-hint" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:13px !important;font-weight:400 !important;color:#4A5E4D !important;font-style:italic !important;">What you do, who you serve, and what makes you different — in plain language.</span>
+      <textarea class="scop-textarea" id="scop-q2" placeholder="e.g. We provide weekly lawn care and landscaping for homeowners in the Atlanta suburbs. We've been in business 11 years, all referral-based. Every customer gets a dedicated crew that learns their property."></textarea>
+    </div>
+
+    <div class="scop-field-group">
+      <label class="scop-label" for="scop-q3" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;font-weight:700 !important;color:#1A2E2A !important;">3. What is your customer's biggest problem?</label>
+      <span class="scop-hint" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:13px !important;font-weight:400 !important;color:#4A5E4D !important;font-style:italic !important;">Not the surface problem — the real one. What keeps them up at night? What are they afraid of, frustrated by, or tired of dealing with?</span>
+      <textarea class="scop-textarea" id="scop-q3" placeholder="e.g. They can never find a lawn service they can trust to show up consistently without being micromanaged. They've been burned before and don't want to start over with another company that fades out by summer."></textarea>
+    </div>
+
+    <div class="scop-field-group">
+      <label class="scop-label" for="scop-q4" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;font-weight:700 !important;color:#1A2E2A !important;">4. How do you solve that problem for your customer?</label>
+      <span class="scop-hint" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:13px !important;font-weight:400 !important;color:#4A5E4D !important;font-style:italic !important;">What specifically changes for them after working with you? Focus on the outcome, not the process.</span>
+      <textarea class="scop-textarea" id="scop-q4" placeholder="e.g. They get the same crew every week, same day, no reminders needed. We text them when the job is done. They stop worrying about their yard entirely."></textarea>
+    </div>
+
+    <button class="scop-btn" id="scop-submit-btn" onclick="scopBuildMessaging()">Build My Messaging →</button>
+
+    <div class="scop-error" id="scop-error">
+      <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:#c0392b !important;margin:0 !important;padding:0 !important;font-weight:400 !important;" id="scop-error-text">Please fill in all four fields before continuing.</p>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="scop-loading" id="scop-loading">
+    <div class="scop-spinner"></div>
+    <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:16px !important;color:#4A5E4D !important;margin:0 !important;padding:0 !important;font-weight:400 !important;" id="scop-loading-text">Building your messaging...</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="scop-results" id="scop-results">
+
+    <div class="scop-results-header">
+      <h3 style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:20px !important;font-weight:700 !important;color:#FFFFFF !important;line-height:1.3 !important;margin:0 0 8px 0 !important;padding:0 !important;background:none !important;border:none !important;text-transform:none !important;letter-spacing:normal !important;">Your Brand Messaging</h3>
+      <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:rgba(255,255,255,0.7) !important;margin:0 !important;padding:0 !important;font-weight:400 !important;line-height:1.5 !important;">Built on the Trusted Guide Framework™ from <em>Stop Competing on Price</em> by Steve Childress. Everything below leads with your customer's problem — not your features or credentials.</p>
+    </div>
+
+    <!-- TAGLINES -->
+    <div class="scop-section-block" id="scop-taglines-section">
+      <span class="scop-section-label" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:#00A693 !important;">Taglines</span>
+      <div id="scop-taglines-content"></div>
+    </div>
+
+    <!-- ONE-LINERS -->
+    <div class="scop-section-block" id="scop-oneliners-section">
+      <span class="scop-section-label" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:#00A693 !important;">One-Liners — For When Someone Asks "What Do You Do?"</span>
+      <div id="scop-oneliners-content"></div>
+    </div>
+
+    <!-- 15-SECOND STORY -->
+    <div class="scop-section-block" id="scop-story15-section">
+      <span class="scop-section-label" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:#00A693 !important;">15-Second Brand Story</span>
+      <div id="scop-story15-content"></div>
+      <div class="scop-tip-box">
+        <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;color:#355E3B !important;margin:0 !important;padding:0 !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">Tip:</strong> Say this out loud a few times until it sounds like you — not like something you memorized. The best version is the one that feels natural in your mouth.</p>
+      </div>
+    </div>
+
+    <!-- 30-SECOND STORY -->
+    <div class="scop-section-block" id="scop-story30-section">
+      <span class="scop-section-label" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:#00A693 !important;">30-Second Brand Story</span>
+      <div id="scop-story30-content"></div>
+      <div class="scop-tip-box">
+        <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;color:#355E3B !important;margin:0 !important;padding:0 !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">Tip:</strong> The 30-second version works best after someone's heard your 15-second version and leans in for more. Practice both.</p>
+      </div>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div class="scop-section-block">
+      <span class="scop-section-label" style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0.14em !important;text-transform:uppercase !important;color:#00A693 !important;">What to Do Next</span>
+      <div class="scop-note-box">
+        <ul class="scop-note-list">
+          <li><span style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:#1C2B1E !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">Pick one tagline and one one-liner</strong> to start with. Use them consistently everywhere: your website, LinkedIn headline, and how you introduce yourself at events.</span></li>
+          <li><span style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:#1C2B1E !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">Practice your brand story out loud</strong> — not in your head. After a few run-throughs it becomes yours.</span></li>
+          <li><span style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:#1C2B1E !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">Watch for the old habit</strong> — every time you catch yourself saying "we provide..." or "I offer...", stop and flip it: lead with the customer's problem first.</span></li>
+          <li><span style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:15px !important;color:#1C2B1E !important;font-weight:400 !important;line-height:1.5 !important;"><strong style="font-weight:700 !important;">The goal isn't perfect messaging</strong> — it's messaging that makes the right customer feel understood. If someone says "that's exactly what I've been dealing with" — it's working.</span></li>
+        </ul>
+      </div>
+      <p style="font-family:'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif !important;font-size:14px !important;color:#4A5E4D !important;margin:20px 0 0 0 !important;padding:0 !important;font-weight:400 !important;line-height:1.5 !important;font-style:italic !important;">These outputs are built on the principles from <em>Stop Competing on Price</em> by Steve Childress. To go deeper on your brand story, explore the Brand Toolkit for Small Business at <strong style="font-style:normal !important;color:#00A693 !important;font-weight:700 !important;">StorySherpa.ai</strong>.</p>
+    </div>
+
+    <button class="scop-reset-btn" onclick="scopReset()">← Start Over</button>
+  </div>
+
+</div>
+
+<script>
+const FONT = "'Avenir Next','Avenir','Century Gothic','Trebuchet MS',sans-serif";
+
+const SYSTEM_PROMPT = `You are a messaging assistant built on the principles from "Stop Competing on Price" by Steve Childress and the Trusted Guide Framework™.
+
+A small business owner has answered four questions. Your job is to turn their answers into powerful brand messaging that leads with their customer's real problem — not their features or credentials.
+
+THE TRUSTED GUIDE FRAMEWORK:
+- The customer is the hero. The business is the guide.
+- Lead with the customer's problem (the real emotional one — fear, frustration, exhaustion — not the surface-level practical one)
+- Show empathy before expertise
+- Describe the outcome/transformation, not the service
+- Credentials belong after trust is established, not before
+
+CRITICAL RULES:
+- Never use: "cutting-edge," "world-class," "passionate team," "one-stop shop," "results-driven," "innovative solutions," "comprehensive approach"
+- All copy must sound like a real person talking — not a marketing brochure
+- Lead with the customer's experience, not the business's capabilities
+- If the customer's problem sounds surface-level, dig to the emotional layer underneath it
+
+You must respond with ONLY a valid JSON object — no markdown, no backticks, no preamble. The exact structure:
+
+{
+  "taglines": [
+    { "copy": "tagline text here", "why": "one sentence explanation of the framing strategy" },
+    { "copy": "tagline text here", "why": "one sentence explanation of the framing strategy" },
+    { "copy": "tagline text here", "why": "one sentence explanation of the framing strategy" }
+  ],
+  "oneLiners": [
+    { "copy": "one-liner text here", "why": "one sentence explanation of the framing strategy" },
+    { "copy": "one-liner text here", "why": "one sentence explanation of the framing strategy" },
+    { "copy": "one-liner text here", "why": "one sentence explanation of the framing strategy" }
+  ],
+  "story15": "The full 15-second brand story. First person, conversational, ~35-45 words. Start with the customer's problem. End with the outcome.",
+  "story30": "The full 30-second brand story. First person, conversational, ~70-85 words. Start with the customer's problem, deepen empathy, introduce business and approach, paint the outcome vividly."
+}`;
+
+const LOADING_MESSAGES = [
+  "Reading your answers...",
+  "Finding your customer's real problem...",
+  "Building your brand stories...",
+  "Almost there..."
+];
+
+let loadingInterval;
+
+function scopShowError(msg) {
+  const el = document.getElementById('scop-error');
+  const txt = document.getElementById('scop-error-text');
+  txt.textContent = msg;
+  el.style.display = 'block';
+}
+
+function scopHideError() {
+  document.getElementById('scop-error').style.display = 'none';
+}
+
+function scopStartLoading() {
+  let i = 0;
+  const loadingText = document.getElementById('scop-loading-text');
+  loadingText.textContent = LOADING_MESSAGES[0];
+  loadingInterval = setInterval(() => {
+    i = (i + 1) % LOADING_MESSAGES.length;
+    loadingText.textContent = LOADING_MESSAGES[i];
+  }, 2500);
+}
+
+function scopStopLoading() {
+  clearInterval(loadingInterval);
+}
+
+function scopMakeItem(copy, why, isStory) {
+  if (isStory) {
+    return `<div class="scop-story-block">
+      <p style="font-family:${FONT} !important;font-size:17px !important;color:#FFFFFF !important;line-height:1.7 !important;margin:0 !important;padding:0 !important;font-weight:400 !important;font-style:italic !important;">"${copy}"</p>
+    </div>`;
+  }
+  return `<div class="scop-item">
+    <p style="font-family:${FONT} !important;font-size:16px !important;color:#1C2B1E !important;line-height:1.5 !important;margin:0 !important;padding:0 !important;font-weight:600 !important;">${copy}</p>
+    <div class="scop-item-why">
+      <p style="font-family:${FONT} !important;font-size:13px !important;color:#4A5E4D !important;line-height:1.5 !important;margin:0 !important;padding:0 !important;font-weight:400 !important;font-style:italic !important;">Why this framing: ${why}</p>
+    </div>
+  </div>`;
+}
+
+function scopRenderResults(data) {
+  // Taglines
+  const taglinesHtml = data.taglines.map(t => scopMakeItem(t.copy, t.why, false)).join('');
+  document.getElementById('scop-taglines-content').innerHTML = taglinesHtml;
+
+  // One-liners
+  const onelinersHtml = data.oneLiners.map(o => scopMakeItem(o.copy, o.why, false)).join('');
+  document.getElementById('scop-oneliners-content').innerHTML = onelinersHtml;
+
+  // Stories
+  document.getElementById('scop-story15-content').innerHTML = scopMakeItem(data.story15, '', true);
+  document.getElementById('scop-story30-content').innerHTML = scopMakeItem(data.story30, '', true);
+
+  // Show results
+  document.getElementById('scop-results').style.display = 'block';
+  document.getElementById('scop-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function scopBuildMessaging() {
+  scopHideError();
+
+  const q1 = document.getElementById('scop-q1').value.trim();
+  const q2 = document.getElementById('scop-q2').value.trim();
+  const q3 = document.getElementById('scop-q3').value.trim();
+  const q4 = document.getElementById('scop-q4').value.trim();
+
+  if (!q1 || !q2 || !q3 || !q4) {
+    scopShowError('Please fill in all four fields before continuing.');
+    return;
+  }
+
+  const btn = document.getElementById('scop-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Building your messaging...';
+
+  document.getElementById('scop-loading').style.display = 'block';
+  scopStartLoading();
+
+  const userMessage = `Here are my four answers:
+
+1. Business Name: ${q1}
+
+2. Business Description: ${q2}
+
+3. Customer's Biggest Problem: ${q3}
+
+4. How I Solve It: ${q4}
+
+Please build my brand messaging.`;
+
+  try {
+    // Calls your Netlify proxy — replace this URL with your actual Netlify domain after deploying
+    const PROXY_URL = 'https://YOUR-NETLIFY-SITE.netlify.app/.netlify/functions/claude-proxy';
+
+    const response = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: userMessage }]
+      })
+    });
+
+    const result = await response.json();
+    scopStopLoading();
+    document.getElementById('scop-loading').style.display = 'none';
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error?.message || 'API error');
+    }
+
+    const rawText = result.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('');
+
+    const clean = rawText.replace(/```json|```/g, '').trim();
+    const data = JSON.parse(clean);
+
+    document.getElementById('scop-form-card').style.display = 'none';
+    scopRenderResults(data);
+
+  } catch (err) {
+    scopStopLoading();
+    document.getElementById('scop-loading').style.display = 'none';
+    btn.disabled = false;
+    btn.textContent = 'Build My Messaging →';
+    scopShowError('Something went wrong. Please try again in a moment.');
+    console.error('SCOP error:', err);
+  }
+}
+
+function scopReset() {
+  document.getElementById('scop-results').style.display = 'none';
+  document.getElementById('scop-form-card').style.display = 'block';
+  const btn = document.getElementById('scop-submit-btn');
+  btn.disabled = false;
+  btn.textContent = 'Build My Messaging →';
+  document.getElementById('scop-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>

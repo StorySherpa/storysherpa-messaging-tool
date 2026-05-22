@@ -1,0 +1,8 @@
+# StorySherpa.ai — Netlify Configuration
+# This file tells Netlify where your function lives.
+
+[functions]
+  directory = "netlify/functions"
+
+[build]
+  functions = "netlify/functions"
